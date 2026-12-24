@@ -77,7 +77,7 @@ const UI = {
   },
   // ---- survivor
   survivor() {
-    const r = SURVIVOR.round(1); UI.prep({ title: 'Survivor', vs: 'Primera ronda', back: UI.home, fight: { ...r, energy: SURVIVOR.energy }, note: 'La vida no se recupera entre rondas. Retírate cuando quieras para cobrar lo acumulado: si pierdes, no te llevas nada.', go: (team) => runSurvivor({ n: 1, team, units: team.map((id) => Save.unit(id)), exp: 0, coins: 0, cards: 0, fight: r }) });
+    const r = SURVIVOR.round(1); UI.prep({ title: 'Survivor', vs: 'Primera ronda', back: UI.home, fight: { ...r, energy: SURVIVOR.energy }, note: 'Retírate cuando quieras para cobrar. Si pierdes, no te llevas nada.', go: (team) => runSurvivor({ n: 1, team, units: team.map((id) => Save.unit(id)), exp: 0, coins: 0, cards: 0, fight: r }) });
   },
   settings() {
     const s = Save.d.set, row = (k, n) => `<div class="setting"><span>${n}</span><button class="btn ${s[k] ? '' : 'alt'}" data-do="toggle" data-v="${k}" aria-pressed="${s[k]}">${s[k] ? 'Activado' : 'Apagado'}</button></div>`;

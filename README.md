@@ -2,10 +2,13 @@
 
 Juego de peleas 3 contra 3 con cartas, en 2D, para navegador y Android. Personajes, nombres, técnicas y escenarios originales, dibujados por código.
 
+## [▶ Jugar en el navegador](https://nahumsolcas01.github.io/Anime-Battle/Anime-Battle-v1/)
+
 ## Cómo jugar
 
-- **Navegador, sin instalar nada:** descarga el repositorio (Code → Download ZIP), descomprímelo y abre `index.html` con doble clic. No necesita servidor ni internet.
-- **Android 7 o posterior:** instala `AnimeBattle-v0.1.0-android.apk`.
+- **Navegador, sin descargar nada:** abre https://nahumsolcas01.github.io/Anime-Battle/Anime-Battle-v1/.
+- **Navegador, sin internet:** descarga el repositorio (Code → Download ZIP), descomprímelo y abre `Anime-Battle-v1/index.html` con doble clic. No necesita servidor.
+- **Android 7 o posterior:** descarga `AnimeBattle-v0.1.0-android.apk` desde [Releases](https://github.com/NahumSolCas01/Anime-Battle/releases) y permite instalar apps de esa fuente.
 
 La partida se guarda en cada dispositivo por separado.
 
@@ -28,9 +31,9 @@ La partida se guarda en cada dispositivo por separado.
 
 ## Ajustar el juego
 
-Las reglas (EXP, monedas, niveles, precios, energía, torres y desafío) y los peleadores están en `js/data.js`.
+Las reglas (EXP, monedas, niveles, precios, energía, torres y desafío) y los peleadores están en `Anime-Battle-v1/js/data.js`.
 
-| Archivo | Contenido |
+| Archivo de `Anime-Battle-v1` | Contenido |
 | --- | --- |
 | `js/data.js` | Peleadores, economía, torres y desafío |
 | `js/save.js` | Partida, EXP, energía y sobres |
@@ -42,15 +45,15 @@ Las reglas (EXP, monedas, niveles, precios, energía, torres y desafío) y los p
 ## Pruebas
 
 ```
-node tests/rules.js      # reglas del juego
-node tests/balance.js    # simula una partida y muestra la dificultad de cada torre
-node tests/e2e.js        # recorrido en navegador (necesita Playwright)
+node Anime-Battle-v1/tests/rules.js      # reglas del juego
+node Anime-Battle-v1/tests/balance.js    # simula una partida y muestra la dificultad de cada torre
+node Anime-Battle-v1/tests/e2e.js        # recorrido en navegador (necesita Playwright)
 ```
 
 ## Compilar el APK
 
 ```
-node apps/android/build.js    # dist/android/*.apk (necesita SDK de Android 35 y JDK 17+)
+node Anime-Battle-v1/apps/android/build.js    # Anime-Battle-v1/dist/android/*.apk (necesita SDK de Android 35 y JDK 17+)
 ```
 
 Se firma con la clave de depuración del equipo. Para actualizar sin perder la partida, compila siempre con la misma clave (`ANIMEBATTLE_KEYSTORE`, `ANIMEBATTLE_KEYALIAS` y `ANIMEBATTLE_KEYPASS`).

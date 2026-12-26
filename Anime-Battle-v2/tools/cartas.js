@@ -1,0 +1,9 @@
+// Genera img/carta y img/cara con los modelos 2.5D. Repetir si cambia el aspecto de un peleador. Uso: node tools/cartas.js [id ...]
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http');
+(async () => {
+  const root = path.join(__dirname, '..'), srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp' }[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); }).listen(0, '127.0.0.1'); await new Promise((ok) => srv.once('listening', ok));
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }), open = async () => { const p = await b.newPage(); p.on('pageerror', (e) => console.log(e.stack)); await p.goto(`http://127.0.0.1:${srv.address().port}/tools/cartas.html`); return p; };
+  for (const d of ['carta', 'cara']) fs.mkdirSync(path.join(root, 'img', d), { recursive: true }); let tot = 0; const first = await open(), ids = process.argv.length > 2 ? process.argv.slice(2) : await first.evaluate(() => FIGHTERS.map((f) => f.id)), n = Math.min(3, ids.length), pages = [first, ...(await Promise.all(Array.from({ length: n - 1 }, open)))];
+  await Promise.all(pages.map(async (p) => { while (ids.length) { const id = ids.shift(); for (const [d, fn] of [['carta', 'card'], ['cara', 'face']]) { const u = await p.evaluate(([fn, id]) => window.eval(fn)(id), [fn, id]), buf = Buffer.from(u.split(',')[1], 'base64'); fs.writeFileSync(path.join(root, 'img', d, id + '.webp'), buf); tot += buf.length; } } }));
+  console.log('Total', (tot / 1e6).toFixed(2) + ' MB'); await b.close(); srv.close();
+})();

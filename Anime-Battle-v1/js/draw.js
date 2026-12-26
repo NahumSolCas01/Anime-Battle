@@ -46,6 +46,7 @@ const HAIR = {
   oficinista: { f: [[-20, 8], [-23, -8], [-14, -23], [4, -26], [19, -17], [18, -11], [-6, -17], [-12, -4], [-14, 7]] }, orejasLobo: { b: [[-20, -10], [-38, 0], [-34, 14], [-24, 10], [-22, 26], [-8, 12], [0, -6]], f: [[-20, 8], [-28, -8], [-24, -22], [-26, -46], [-8, -30], [4, -28], [12, -46], [18, -24], [22, -10], [8, -13], [-8, -5]] },
   // Siluetas de los personajes de referencia
   palmera: { f: [[-16, 10], [-30, 13], [-24, 2], [-45, 1], [-30, -10], [-51, -20], [-29, -24], [-41, -45], [-14, -34], [-5, -55], [6, -34], [23, -47], [19, -29], [36, -26], [21, -16], [26, -3], [14, -10], [9, -1], [3, -11], [-5, -1], [-9, -8], [-13, 4]] },
+  heredero: { f: [[-17, 8], [-27, 2], [-23, -8], [-33, -20], [-22, -24], [-24, -42], [-10, -34], [-2, -50], [7, -34], [20, -42], [19, -28], [29, -22], [21, -15], [17, -17], [15, -3], [10, -15], [2, -18], [-6, -12], [-12, 2]] },
   llama: { f: [[-16, 8], [-27, -3], [-23, -14], [-35, -30], [-23, -33], [-27, -54], [-11, -48], [-2, -72], [7, -50], [20, -58], [17, -38], [23, -28], [17, -18], [9, -21], [3, -11], [-4, -19], [-9, -6], [-13, 4]] },
   turbante: { f: [[-21, 0], [-29, -12], [-24, -30], [-6, -41], [14, -38], [25, -24], [23, -9], [4, -13], [-12, -8]], round: 1 }, domo: { f: [[-19, 2], [-25, -14], [-14, -31], [5, -33], [20, -22], [19, -11], [6, -16], [-9, -10]], round: 1 },
   puntas: { f: [[-15, 8], [-24, 10], [-22, 0], [-38, 4], [-27, -8], [-43, -18], [-26, -21], [-34, -40], [-14, -32], [-8, -50], [4, -34], [17, -48], [18, -31], [35, -33], [23, -16], [8, -15], [-8, -12], [-12, -2]] },
@@ -150,7 +151,8 @@ function drawFighter(c, f, o) {
   if (has('bufanda')) { const s = Math.sin(t * 5) * 8; tube(c, [[sx - 6, sy - 6, 7], [sx - 34, sy + 2 + s * .4, 7], [sx - 64, sy + 8 + s, 5]], colOf('bufanda'), 4); }
   // Un brazo
   const drawArm = (A, back) => {
-    const k = bw * fw, sk = back ? shade2(armC || L.sk) : armC || L.sk, tcol = back ? shade2(suit || tc) : suit || tc; if (has('brazoEnergia') && !back) { c.save(); c.globalAlpha *= .85; c.shadowColor = L.au; c.shadowBlur = 16; line(c, [A.s, A.e, A.h], L.au, 11); line(c, [A.s, A.e, A.h], '#fff', 4); disc(c, ...A.h, 9, '#fff'); c.restore(); return; }
+    const k = bw * fw, sk = back ? shade2(armC || L.sk) : armC || L.sk, tcol = back ? shade2(suit || tc) : suit || tc; if (has('brazoEnergia') && !back) { c.save(); c.globalAlpha *= .85; c.shadowColor = L.au; c.shadowBlur = 16; line(c, [A.s, A.e, A.h], L.au, 11); line(c, [A.s, A.e, A.h], '#fff', 4); disc(c, ...A.h, 9, '#fff'); c.restore();
+      const [x, y] = A.s, vx = (A.e[0] - x) / UA, vy = (A.e[1] - y) / UA, q = (l, u) => [x + vx * l - vy * u, y + vy * l + vx * u]; disc(c, x, y, 13 * k, tcol, 4); poly(c, [q(0, -13), q(17, -13), q(12, -6), q(21, -1), q(13, 5), q(18, 13), q(0, 13)], tcol, 4); disc(c, x, y, 11 * k, tcol); return; } // manga rota
     tube(c, [[...A.s, 11.5 * k], [...A.e, 8.5 * k], [...A.h, 7 * k]], sk);
     if (sleeve) { const m = sleeve === 1 ? [A.e[0] + (A.h[0] - A.e[0]) * .72, A.e[1] + (A.h[1] - A.e[1]) * .72] : [A.s[0] + (A.e[0] - A.s[0]) * sleeve, A.s[1] + (A.e[1] - A.s[1]) * sleeve]; const wide = top === 'manto' ? 2 : top === 'tunica' || top === 'gi' || (top === 'abrigo' && L.st !== 'float') ? 1.5 : 1.08; tube(c, sleeve === 1 ? [[...A.s, 13 * k], [...A.e, 10.5 * k], [...m, 8.5 * k * wide]] : [[...A.s, 13.5 * k], [...m, 11 * k * wide]], tcol); }
     if (has('mangas')) { const g = back ? shade2(colOf('mangas')) : colOf('mangas'); tube(c, [[...A.e, 9.5 * k], [...A.h, 8 * k]], g); }

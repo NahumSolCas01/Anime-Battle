@@ -143,9 +143,9 @@ const FIGHTERS = [
     [['Casco por delante', 'rush', 'taps', 1, {}], ['Bicicletazo', 'slam', 'timing', 2, { stun: 1.2 }], ['No me rindo', 'burst', 'taps', 3, { heal: .25 }]],
     { b: 'm', sk: '#EBB98E', hair: ['casco', '#F2C230'], brow: '#3A2A20', top: ['chamarra', '#2F6FB5', '#F7F3E3'], bot: ['ceñido', '#24344E'], ft: '#F7F3E3', gl: '#24344E', acc: ['goggles', 'rodilleras', 'rueda:#E94F37'], st: 'gi', au: '#6FE8E0' }),
   // Exclusivo del desafío
-  F('gael', 'Gael', 'El último discípulo', 'sol', 'g', 0, 2100, 210, ['lastStand', .5, 'Si es el último en pie de su equipo, su ataque sube 50%.'],
+  F('gael', 'Hagon', 'El último discípulo', 'sol', 'g', 0, 2100, 210, ['lastStand', .5, 'Si es el último en pie de su equipo, su ataque sube 50%.'],
     [['Corte de un brazo', 'blade', 'timing', 2, {}], ['Lluvia sobre ruinas', 'multi', 'taps', 10, { stun: 1 }], ['Promesa al mañana', 'beam', 'taps', 12, { atk: .4 }]],
-    { b: 'm', sk: '#D29A70', hair: ['corto', '#4A4F78'], top: ['gi', '#6A4C93', '#8CE8FF'], bot: ['ancho', '#2E2A45'], ft: '#B9A27C', acc: ['brazoEnergia', 'cicatrizOjo', 'capaRota:#3D3557'], st: 'gi', au: '#8CE8FF' }),
+    { b: 'm', sk: '#EDBB92', hair: ['heredero', '#262238'], iris: '#262238', top: ['dogi', '#34509E', '#A9E4FF'], bot: ['ancho', '#34509E'], ft: '#22305E', wraps: '#A9E4FF', acc: ['brazoEnergia', 'cicatrizOjo', 'cicatrices', 'emblema:#A9E4FF'], st: 'gi', au: '#8CE8FF' }),
 ];
 const BY_ID = Object.fromEntries(FIGHTERS.map((f) => [f.id, f]));
 const POOL = (t) => FIGHTERS.filter((f) => f.tier === t && f.price > 0);

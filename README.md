@@ -23,7 +23,7 @@ La partida se guarda en cada dispositivo por separado.
 
 ## Contenido
 
-- 36 peleadores: 14 de oro, 14 de plata, 7 de bronce y Gael, exclusivo del desafío. Cada uno con pasiva y 3 especiales.
+- 36 peleadores: 14 de oro, 14 de plata, 7 de bronce y Hagon, exclusivo del desafío. Cada uno con pasiva y 3 especiales.
 - **Historia:** 15 torres de 7 peleas en 3 capítulos.
 - **Desafío:** 5 módulos de 10 peleas en fácil, medio y difícil.
 - **Survivor:** rondas sin fin; la vida no se recupera. Cobras al retirarte y pierdes todo si caes.

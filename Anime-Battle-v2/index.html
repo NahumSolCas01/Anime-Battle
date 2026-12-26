@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0B0D12">
+<title>Anime Battle</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230B0D12'/><path d='M4 28 14 4h5l9 24h-7l-1-4h-7l-2 4z' fill='%23E8662A'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="cielo" aria-hidden="true"><div class="planetas"></div><div class="ciudad"></div></div>
+<main id="app"></main>
+<section id="fight" hidden aria-label="Pelea">
+  <canvas id="cv"></canvas>
+  <div class="top"><div id="bar0" class="bar"></div><button id="pauseBtn" aria-label="Pausa"><i></i><i></i></button><div id="bar1" class="bar r"></div></div>
+  <div id="bench0" class="bench"></div><div id="bench1" class="bench r"></div>
+  <div id="combo" hidden></div><div id="banner" hidden></div>
+  <div class="bottom"><div id="sps"></div><button id="block">Bloquear</button></div>
+  <div id="mini" hidden></div>
+  <div id="pause" class="over" hidden><div class="box"><h2>Pausa</h2><p>Si abandonas, la pelea cuenta como derrota.</p><button id="resume" class="btn">Continuar</button><button id="quit" class="btn alt">Abandonar pelea</button></div></div>
+  <div id="tut" class="over" hidden></div>
+  <div id="carga" hidden></div>
+</section>
+<div id="modal" class="over" hidden></div>
+<div id="toast" role="status" hidden></div>
+<div id="rotate"><p>Gira tu teléfono para jugar en horizontal</p></div>
+<script src="js/data.js"></script><script src="js/save.js"></script><script src="js/combat.js"></script><script src="js/draw.js"></script><script src="js/v1.js"></script><script src="js/gl.js"></script><script src="js/model.js"></script><script src="js/audio.js"></script><script src="js/scene.js"></script><script src="js/ui.js"></script>
+</body>
+</html>

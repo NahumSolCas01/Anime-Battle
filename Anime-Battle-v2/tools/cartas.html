@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Cartas</title>
+<script src="../js/data.js"></script><script src="../js/draw.js"></script><script src="../js/gl.js"></script><script src="../js/model.js"></script>
+<script>
+'use strict';
+// Arte de las cartas: peleador en 2.5D sobre una ciudad en llamas teñida con su aura, con su rostro grande de fondo.
+const load = (s) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = s; });
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const W = 400, H = 560;
+/** Peleador colocado de modo que su cabeza quede en (x, y). `z`: escala. */
+function put(c, f, x, y, z, o) { const p = { ...POSES[o.pose || f.look.st], up: 0 }, bh = BUILD[f.look.b][0]; c.save(); c.translate(x, y); c.scale(z / bh * (o.flip ? -1 : 1), z / bh); c.translate(0, headY(f, p)); drawFighter(c, f, { pose: p, t: 1, mood: o.mood || '', yaw: o.yaw ?? .5, light: o.light, swing: o.swing }); c.restore(); }
+function headY(f, p) { const B = fighterBones(f, { pose: p, t: 1 }), h = M4.pt(B.subarray ? B.subarray(BN.head * 16, BN.head * 16 + 16) : B, [0, JO.headC, 0]); headY.x = h; return h[1]; }
+async function card(id) {
+  const f = BY_ID[id], cv = mk(W, H), c = cv.getContext('2d'), k = FACTIONS[f.fac].stage, bg = await load(`../img/${k}-f.webp`), md = await load(`../img/${k}-m.webp`), n = FIGHTERS.indexOf(f);
+  const sx = 260 + (n * 97) % 420; c.drawImage(bg, bg.width * sx / 1640, 0, bg.height * .72, bg.height, 0, 0, W, H); c.drawImage(md, md.width * (.12 + (n % 5) * .14), 0, md.height * 1.05, md.height, 0, H * .36, W, H * .5);
+  c.globalCompositeOperation = 'soft-light'; c.fillStyle = f.look.au; c.globalAlpha = .55; c.fillRect(0, 0, W, H); c.globalAlpha = 1; c.globalCompositeOperation = 'lighter'; let g = c.createRadialGradient(W * .55, H * .42, 10, W * .55, H * .42, W * .85); g.addColorStop(0, f.look.au + '70'); g.addColorStop(1, f.look.au + '00'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
+  // rostro grande de fondo
+  const gh = mk(W, H), q = gh.getContext('2d'); put(q, f, W * .27, H * .3, 5.6, { yaw: .3, pose: 'gi' }); q.globalCompositeOperation = 'source-atop'; q.fillStyle = f.look.au; q.globalAlpha = .3; q.fillRect(0, 0, W, H); q.globalAlpha = 1; q.globalCompositeOperation = 'destination-in'; g = q.createLinearGradient(0, 0, W, H * .5); g.addColorStop(0, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,.08)'); q.fillStyle = g; q.fillRect(0, 0, W, H); c.save(); c.filter = 'blur(1.6px)'; c.globalAlpha = .8; c.drawImage(gh, 0, 0); c.restore();
+  c.save(); c.globalAlpha = .1; c.fillStyle = '#000'; for (let y = 0; y < H; y += 4) c.fillRect(0, y, W * .6, 1.4); c.restore();
+  // figura
+  const fg = mk(W, H), d = fg.getContext('2d'); put(d, f, W * .57, H * .25, 2.75, { yaw: .56, mood: f.tier === 'g' ? 'win' : '' }); c.save(); c.shadowColor = 'rgba(0,0,0,.75)'; c.shadowBlur = 26; c.shadowOffsetX = -10; c.shadowOffsetY = 8; c.drawImage(fg, 0, 0); c.restore();
+  g = c.createLinearGradient(0, H * .5, 0, H); g.addColorStop(0, 'rgba(6,7,10,0)'); g.addColorStop(.7, 'rgba(6,7,10,.86)'); g.addColorStop(1, 'rgba(6,7,10,.98)'); c.fillStyle = g; c.fillRect(0, H * .5, W, H * .5); g = c.createLinearGradient(0, 0, 0, H * .2); g.addColorStop(0, 'rgba(6,7,10,.6)'); g.addColorStop(1, 'rgba(6,7,10,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H * .2); return cv.toDataURL('image/webp', .82);
+}
+async function face(id) { const f = BY_ID[id], S = 144, cv = mk(S, S), c = cv.getContext('2d'), g = c.createRadialGradient(S / 2, S * .4, 6, S / 2, S * .4, S * .8); g.addColorStop(0, f.look.au); g.addColorStop(.25, mixHex(f.look.au, -.45)); g.addColorStop(1, '#0C0E13'); c.fillStyle = g; c.fillRect(0, 0, S, S); put(c, f, S * .5, S * .52, 2.1, { yaw: .5 }); return cv.toDataURL('image/webp', .85); }
+</script>

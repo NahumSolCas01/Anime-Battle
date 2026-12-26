@@ -1,6 +1,6 @@
 # Anime Battle
 
-Juego de peleas 3 contra 3 con cartas, en 2D, para navegador y Android. Personajes, nombres, técnicas y escenarios originales, dibujados por código.
+Juego de peleas 3 contra 3 con cartas, en 2D, para navegador y Android. Peleadores que parodian a personajes de anime, con nombres, colores y detalles propios. Todo está dibujado por código.
 
 ## [▶ Jugar en el navegador](https://nahumsolcas01.github.io/Anime-Battle/Anime-Battle-v1/)
 
